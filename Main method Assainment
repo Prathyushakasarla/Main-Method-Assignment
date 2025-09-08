@@ -1,0 +1,66 @@
+using System;
+
+namespace MainMethodAssignment
+{
+    // Main class that contains all the overloaded methods
+    public class MathOperations
+    {
+        // First method: takes an integer, performs addition, returns integer
+        public int Calculate(int number)
+        {
+            // Add 10 to the input number and return the result
+            return number + 10;
+        }
+
+        // Second method: takes a decimal, performs multiplication, returns integer
+        public int Calculate(decimal number)
+        {
+            // Multiply the decimal by 2, then convert to integer (truncates decimal part)
+            return (int)(number * 2);
+        }
+
+        // Third method: takes a string, converts to integer if possible, performs subtraction
+        public int Calculate(string numberString)
+        {
+            // Try to parse the string to an integer
+            if (int.TryParse(numberString, out int number))
+            {
+                // Subtract 5 from the converted number and return result
+                return number - 5;
+            }
+            else
+            {
+                // Throw exception if string cannot be converted to integer
+                throw new ArgumentException("Input string cannot be converted to an integer.");
+            }
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // Instantiate the MathOperations class
+            MathOperations mathOps = new MathOperations();
+
+            // Call the first method with integer input
+            int intResult = mathOps.Calculate(15);
+            // Display the result of integer operation
+            Console.WriteLine($"Integer calculation result: 15 + 10 = {intResult}");
+
+            // Call the second method with decimal input
+            int decimalResult = mathOps.Calculate(7.5m);
+            // Display the result of decimal operation
+            Console.WriteLine($"Decimal calculation result: 7.5 * 2 = {decimalResult}");
+
+            // Call the third method with string input that represents an integer
+            int stringResult = mathOps.Calculate("25");
+            // Display the result of string operation
+            Console.WriteLine($"String calculation result: 25 - 5 = {stringResult}");
+
+            // Keep console window open until user presses a key
+            Console.WriteLine("\nPress any key to exit...");
+            Console.ReadKey();
+        }
+    }
+}
